@@ -1,0 +1,22 @@
+{
+  "name": "oxongames",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/admin",
+    "dev:admin": "npm run dev -w apps/admin",
+    "dev:mobile": "npm run start:tunnel -w apps/mobile",
+    "build": "npm run build -w packages/shared && npm run build -w packages/db && npm run build -w apps/admin",
+    "typecheck": "npm run typecheck -w packages/shared && npm run typecheck -w packages/db && npm run typecheck -w apps/admin && npm run typecheck -w apps/mobile",
+    "lint": "npm run lint -w apps/admin",
+    "db:seed": "tsx packages/db/scripts/seed.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}
